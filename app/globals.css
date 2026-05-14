@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette */
+  --color-bg: #fbf8f3;
+  --color-surface: #ffffff;
+  --color-primary: #ff5c8a;
+  --color-primary-hover: #ff4078;
+  --color-secondary: #ffd56b;
+  --color-success: #7be0ad;
+  --color-info: #6ec1ff;
+  --color-ink: #1f2340;
+  --color-muted: #6b7088;
+  --color-border-soft: #ece7dd;
+  --color-tint-cream: #fff8ec;
+
+  /* Typography. The actual font-family values come from next/font, which sets
+     --font-jakarta and --font-inter on the <html> element. */
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Subtle elevation for cards */
+  --shadow-card:
+    0 1px 2px rgba(31, 35, 64, 0.04),
+    0 4px 16px rgba(31, 35, 64, 0.04);
+  --shadow-card-hover:
+    0 2px 6px rgba(31, 35, 64, 0.06),
+    0 12px 28px rgba(31, 35, 64, 0.08);
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Focus rings — visible but not loud. */
+:where(button, a, input, textarea, [role="tab"], label):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-primary) 60%, transparent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Reduce-motion: kill non-essential transitions and animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
